@@ -1,0 +1,73 @@
+public class DuplicateFinder {
+
+    // Lỗi logic: j bắt đầu từ i dẫn đến việc phần tử tự so sánh với chính nó (arr[i] == arr[i] luôn đúng)
+
+    public static Integer findDuplicate(int[] arr) {
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i; j < arr.length; j++) {
+
+                if (arr[i] == arr[j]) {
+
+                    return arr[i];
+
+                }
+
+            }
+
+        }
+
+        return null;
+
+    }
+
+}
+ mảng {1, 2, 3, 4} - không có phần tử trùng nhưng code chạy vẫn trả về 1
+tôi muốn bnaj sửa lại đoạn code này tối ưu clean hơn cho tôi và muốn dùng hashmap nếu nó tối ưu nhất 
+|Lỗi là do:
+
+for (int j = i; j < arr.length; j++)
+
+Khi i = 0 thì j = 0 nên:
+
+arr[0] == arr[0]
+
+luôn đúng ⇒ trả về 1.
+
+Nếu muốn tối ưu bằng HashMap:
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class DuplicateFinder {
+
+    public static Integer findDuplicate(int[] arr) {
+
+        if (arr == null || arr.length < 2) {
+            return null;
+        }
+
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int num : arr) {
+
+            if (map.containsKey(num)) {
+                return num;
+            }
+
+            map.put(num, 1);
+        }
+
+        return null;
+    }
+}
+Độ phức tạp
+Time: O(n)
+Space: O(n)
+Test
+findDuplicate(new int[]{1, 2, 3, 4});      // null
+findDuplicate(new int[]{1, 2, 3, 2, 4});   // 2
+findDuplicate(new int[]{5, 5, 1, 2});      // 5
+
+Lưu ý: Nếu chỉ cần tìm phần tử trùng thì HashSet còn phù hợp hơn HashMap, nhưng nếu đề bài yêu cầu dùng HashMap thì code trên là sạch và tối ưu.

@@ -1,0 +1,129 @@
+Đáp án: B
+Giải thích
+
+Phương án B là lựa chọn tối ưu nhất vì chứa đầy đủ 5 thành phần quan trọng của một prompt hiệu quả:
+
+1. Vai trò (Role)
+
+"Hãy đóng vai trò là một Java Senior Developer"
+
+Giúp AI suy nghĩ như một lập trình viên có kinh nghiệm, từ đó đưa ra cách refactor phù hợp với chuẩn Clean Code.
+
+2. Mục tiêu (Task)
+
+"Tái cấu trúc logic rẽ nhánh lồng nhau phức tạp thành guard clauses (return sớm)"
+
+Mục tiêu được mô tả rõ ràng, đúng với yêu cầu của đề bài.
+
+3. Ngữ cảnh (Context)
+
+Class DiscountService đang có quá nhiều if-else lồng nhau gây khó đọc và khó bảo trì.
+
+AI hiểu được lý do cần refactor thay vì chỉ sửa code đơn thuần.
+
+4. Ràng buộc (Constraints)
+
+Giữ nguyên logic nghiệp vụ.
+Không thay đổi kiểu dữ liệu đầu vào/đầu ra.
+Sử dụng Java 11.
+
+Điều này giúp tránh việc AI tự ý thay đổi thuật toán hoặc thiết kế.
+
+5. Định dạng đầu ra (Format)
+
+Yêu cầu trả về:
+
+Mã Java hoàn chỉnh.
+Giải thích ngắn bằng tiếng Việt.
+
+Kết quả đầu ra sẽ nhất quán và dễ kiểm tra.
+
+Code sau khi refactor bằng Guard Clauses
+public class DiscountService {
+
+    public double calculateDiscount(String type, double amount, boolean isHoliday) {
+
+        if ("VIP".equals(type)) {
+
+            if (amount <= 1000) {
+                return amount * 0.15;
+            }
+
+            return isHoliday
+                    ? amount * 0.25
+                    : amount * 0.20;
+        }
+
+        if (amount <= 500) {
+            return 0;
+        }
+
+        return isHoliday
+                ? amount * 0.10
+                : amount * 0.05;
+    }
+}
+Giải thích code
+
+Thay vì lồng nhiều cấp if-else, ta sử dụng các điều kiện trả về sớm:
+
+if (amount <= 1000) {
+    return amount * 0.15;
+}
+
+và
+
+if (amount <= 500) {
+    return 0;
+}
+
+Các trường hợp không cần xử lý tiếp sẽ được trả kết quả ngay, giúp:
+
+Giảm độ sâu của code.
+Dễ đọc hơn.
+Dễ bảo trì hơn.
+Giữ nguyên 100% logic nghiệp vụ ban đầu.
+Nhược điểm của phương án A
+
+Prompt:
+
+Tái cấu trúc code Java trên để nó đẹp hơn.
+
+Nhược điểm:
+
+Không có vai trò.
+Không nêu rõ mục tiêu là Guard Clauses.
+Không có ràng buộc giữ nguyên nghiệp vụ.
+Không quy định định dạng đầu ra.
+
+AI có thể:
+
+Đổi sang switch-case.
+Đổi sang Strategy Pattern.
+Thay đổi logic tính toán.
+
+Kết quả không đảm bảo đúng yêu cầu.
+
+Nhược điểm của phương án C
+
+Prompt:
+
+Hãy sửa code Java này, bỏ bớt if-else lồng nhau đi và sử dụng cấu trúc Java Stream API để viết ngắn gọn nhất có thể.
+
+Nhược điểm:
+
+Stream API được thiết kế để xử lý Collection, không phù hợp với bài toán điều kiện đơn giản.
+Không yêu cầu Guard Clauses.
+Quá chú trọng "ngắn gọn nhất có thể" thay vì dễ đọc và dễ bảo trì.
+Có nguy cơ làm code phức tạp hơn hoặc sai logic nghiệp vụ.
+Kết luận
+
+Phương án B là lựa chọn tốt nhất vì cung cấp đầy đủ:
+
+Vai trò (Role)
+Mục tiêu (Task)
+Ngữ cảnh (Context)
+Ràng buộc (Constraints)
+Định dạng đầu ra (Format)
+
+Đồng thời giúp AI tạo ra đoạn mã sử dụng Guard Clauses, dễ đọc, dễ bảo trì và vẫn giữ nguyên toàn bộ nghiệp vụ ban đầu.

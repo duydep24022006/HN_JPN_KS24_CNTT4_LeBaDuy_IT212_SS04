@@ -1,0 +1,99 @@
+import java.util.List;
+
+ 
+
+public class UserManager {
+
+    private List<String> users; // Lỗi: Danh sách chưa được khởi tạo (null)
+
+   
+
+    public void addUser(String user) {
+
+        users.add(user); // Dòng gây lỗi NullPointerException
+
+    }
+
+}
+Tôi bị lỗi NullPointerException ở UserManager,với tư cách 1 chuyên viên  .
+
+
+Nếu đây là bài về thiết kế Prompt, thì prompt tốt nhất nên cung cấp đầy đủ vai trò, ngữ cảnh, mục tiêu, ràng buộc và định dạng đầu ra.
+
+Prompt tối ưu
+
+Hãy đóng vai trò là một Java Senior Developer có kinh nghiệm xử lý lỗi Runtime Exception.
+
+Tôi gặp lỗi NullPointerException trong lớp UserManager dưới đây:
+
+import java.util.List;
+
+public class UserManager {
+
+    private List<String> users;
+
+    public void addUser(String user) {
+        users.add(user);
+    }
+}
+
+Nhiệm vụ:
+
+Phân tích chính xác nguyên nhân gây ra lỗi NullPointerException.
+Chỉ rõ dòng code gây lỗi.
+Giải thích cơ chế hoạt động của lỗi bằng tiếng Việt dễ hiểu.
+Đưa ra ít nhất 2 cách khắc phục.
+Viết lại mã nguồn hoàn chỉnh theo chuẩn Java 11.
+Trình bày kết quả theo các mục: Nguyên nhân, Dòng lỗi, Cách khắc phục, Mã nguồn hoàn chỉnh.
+Kết quả mong muốn từ AI
+Nguyên nhân
+
+Biến users chỉ được khai báo:
+
+private List<String> users;
+
+nhưng chưa được khởi tạo đối tượng List.
+
+Mặc định biến tham chiếu sẽ có giá trị:
+
+users = null;
+
+Khi thực hiện:
+
+users.add(user);
+
+Java cố gọi phương thức add() trên một đối tượng null nên phát sinh NullPointerException.
+
+Dòng gây lỗi
+users.add(user);
+Cách khắc phục 1: Khởi tạo ngay khi khai báo
+import java.util.ArrayList;
+import java.util.List;
+
+public class UserManager {
+
+    private List<String> users = new ArrayList<>();
+
+    public void addUser(String user) {
+        users.add(user);
+    }
+}
+Cách khắc phục 2: Khởi tạo trong Constructor
+import java.util.ArrayList;
+import java.util.List;
+
+public class UserManager {
+
+    private List<String> users;
+
+    public UserManager() {
+        users = new ArrayList<>();
+    }
+
+    public void addUser(String user) {
+        users.add(user);
+    }
+}
+Kết luận
+
+Lỗi NullPointerException xảy ra vì biến users đang có giá trị null nhưng lại gọi phương thức add(). Cách xử lý đúng là khởi tạo users bằng new ArrayList<>() trước khi sử dụng. Đây là một trong những lỗi Runtime phổ biến nhất đối với lập trình viên Java mới học.

@@ -1,0 +1,22 @@
+Đáp án: C
+Vì sao chọn C?
+
+Phương án C tối ưu nhất vì sử dụng đúng công cụ cho từng loại công việc:
+
+Web Chat: phù hợp để viết tài liệu API vì có khả năng diễn đạt và trình bày nội dung tốt.
+Agentic/Repository-wide Assistant: có thể hiểu ngữ cảnh của toàn bộ dự án, phân tích mối liên hệ giữa Book.java, BookService.java, BookController.java, BookRepository.java và cập nhật đồng bộ.
+Inline Completion: phù hợp để sửa nhanh lỗi cú pháp nhỏ ngay trong IDE mà không cần chuyển đổi ngữ cảnh.
+
+=> Giảm tối đa Context Switching, tận dụng đúng Context Window của từng công cụ và tăng năng suất làm việc.
+
+Nhược điểm của phương án A
+Phải liên tục copy/paste code giữa IDE và Web Chat.
+Dễ mất ngữ cảnh khi dự án có nhiều file liên quan.
+Tốn thời gian chuyển đổi qua lại giữa các công cụ.
+Nguy cơ bỏ sót thay đổi ở các file phụ thuộc.
+Nhược điểm của phương án B
+Inline Assistant mạnh với tác vụ cục bộ nhưng hạn chế khi cần hiểu toàn bộ dự án.
+Không phải công cụ tốt nhất để viết tài liệu dài như API Guide.
+Khó thực hiện refactor đồng bộ trên nhiều file có quan hệ phụ thuộc phức tạp.
+
+Kết luận: Phương án C là lựa chọn tối ưu nhất vì quản lý ngữ cảnh tốt nhất và giảm thiểu việc chuyển đổi ngữ cảnh trong quá trình phát triển phần mềm.
